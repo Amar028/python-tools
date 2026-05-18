@@ -1,0 +1,57 @@
+.editor-header {
+    padding: 10px 16px;
+    background: #1e1e1e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #333;
+    flex-shrink: 0;
+}
+
+.preview-wrapper {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+.preview-scroll {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+}
+
+.preview-zoom-container {
+    transform-origin: top left;
+    transition: transform 0.15s ease;
+}
+
+#previewFrame {
+    width: 1400px;
+    height: 1000px;
+    border: none;
+    background: #dfe6ee;
+    display: block;
+    pointer-events: auto;
+}
+
+.editable:hover {
+    outline: 1px dashed #0d6efd;
+}
+
+.zoom-label {
+    font-size: 12px;
+    color: #aaa;
+    min-width: 36px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-group .btn {
+    border-color: #555;
+    color: #ccc;
+}
+
+.btn-group .btn:hover {
+    background: #333;
+    color: #fff;
+}

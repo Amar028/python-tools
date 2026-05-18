@@ -1,0 +1,4 @@
+# Requirements for Indian Legal Advocate RAG with Ollama
+lightrag-hku[ollama]>=1.4.16
+# Optional: for advanced features
+lightrag-hku[offline]>=1.4.16

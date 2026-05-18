@@ -1,0 +1,52 @@
+{
+  "template_name": "test",
+  "pdf_file": "7a19d37c-a445-41c0-a828-f600456c57eb.pdf",
+  "image_url": "/uploads/7a19d37c-a445-41c0-a828-f600456c57eb.png",
+  "page_width": 595.3200073242188,
+  "page_height": 841.9190063476562,
+  "dpi": 150,
+  "fields": [
+    {
+      "bg_color": "#faf7e7",
+      "bold": true,
+      "color": "#000000",
+      "font_family": "Arial",
+      "font_size": 34,
+      "height": 50,
+      "id": "f_4qnv7qs62",
+      "image_url": null,
+      "italic": false,
+      "name": "trainee name",
+      "sample_text": "trainee ",
+      "text_align": "center",
+      "type": "text",
+      "underline": false,
+      "use_bg": true,
+      "vertical_align": "center",
+      "width": 300,
+      "x": 470.85714285714283,
+      "y": 863.7142857142857
+    },
+    {
+      "id": "f_tg3myedfi",
+      "name": "Field 2",
+      "x": 478.57142857142856,
+      "y": 1419.7142857142856,
+      "width": 286,
+      "height": 201.99999999999997,
+      "font_size": 32,
+      "font_family": "Arial",
+      "color": "#000000",
+      "bg_color": "#ffffff",
+      "use_bg": false,
+      "text_align": "center",
+      "vertical_align": "center",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "sample_text": "Field 2",
+      "type": "image",
+      "image_url": null
+    }
+  ]
+}

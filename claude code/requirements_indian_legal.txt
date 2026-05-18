@@ -1,0 +1,6 @@
+# Requirements for Indian Legal Advocate RAG
+lightrag-hku[openai]>=1.4.16
+# Optional: for local LLMs
+# lightrag-hku[ollama]>=1.4.16
+# For advanced features
+lightrag-hku[offline]>=1.4.16

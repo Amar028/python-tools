@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium PDF Designer & Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand outfit fw-bold" href="#" onclick="showDashboard()">
+            <i class="fas fa-certificate me-2 text-primary"></i>PDF Portal
+        </a>
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-light btn-sm" onclick="showDashboard()"><i class="fas fa-home me-1"></i>Home</button>
+            <button class="btn btn-primary btn-sm" onclick="showDesigner()"><i class="fas fa-plus me-1"></i>New Template</button>
+        </div>
+    </div>
+</nav>
+
+<div id="dashboardView" class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="outfit fw-bold mb-1">Templates</h2>
+            <p class="text-secondary small">Manage and fill your document templates</p>
+        </div>
+    </div>
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="px-4 py-3 border-0">Template Name</th>
+                            <th class="py-3 border-0">Created</th>
+                            <th class="text-end px-4 py-3 border-0">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="templateTableBody">
+                        <!-- Templates injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="noTemplates" class="text-center py-5" style="display:none">
+                <i class="fas fa-folder-open fa-3x text-light mb-3"></i>
+                <h5 class="text-secondary">No templates found</h5>
+                <button class="btn btn-primary btn-sm mt-2" onclick="showDesigner()">Create your first template</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="designerView" style="display:none">
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold"><i class="fas fa-sliders-h me-2 text-primary"></i>Controls</h6>
+                <div class="btn-group btn-group-sm" id="modeSelector">
+                    <input type="radio" class="btn-check" name="appMode" id="designMode" checked onchange="setAppMode('design')">
+                    <label class="btn btn-outline-primary" for="designMode">Design</label>
+                    <input type="radio" class="btn-check" name="appMode" id="fillMode" onchange="setAppMode('fill')">
+                    <label class="btn btn-outline-primary" for="fillMode">Fill</label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <!-- Designer Only: PDF Upload -->
+                <div id="designerOnlyControls">
+                    <div class="mb-4">
+                        <label class="upload-btn">
+                            <i class="fas fa-file-upload me-2"></i>Change PDF Template
+                            <input type="file" id="pdfUpload" accept="application/pdf" hidden>
+                        </label>
+                    </div>
+
+                    <div id="projectSection" style="display:none">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="mb-0 small fw-bold text-uppercase text-secondary" style="letter-spacing:1px">Layers</h6>
+                            <button class="btn btn-sm btn-primary py-1 px-2" onclick="addFieldAtCenter()">
+                                <i class="fas fa-plus" style="font-size: 10px"></i>
+                            </button>
+                        </div>
+                        <div id="fieldList" class="field-list mb-4"></div>
+                    </div>
+                </div>
+
+                <!-- Properties (Hidden in Dashboard mode, visible in Designer/Filler) -->
+                <div id="propertiesPanel" style="display:none">
+                    <h6 class="mb-3 small fw-bold text-uppercase text-secondary" style="letter-spacing:1px">Properties</h6>
+                    
+                    <div id="designPropertyControls">
+                        <div class="prop-group">
+                            <label>Field Type</label>
+                            <select id="propType" class="form-select form-select-sm" onchange="updateFieldType(this.value)">
+                                <option value="text">Text Field</option>
+                                <option value="image">Image Field</option>
+                            </select>
+                        </div>
+
+                        <div id="imageControls" style="display:none">
+                            <div class="prop-group">
+                                <label>Image Source</label>
+                                <button class="btn btn-outline-primary btn-sm w-100" onclick="document.getElementById('imageFieldUpload').click()">
+                                    <i class="fas fa-image me-1"></i>Choose Image
+                                </button>
+                                <input type="file" id="imageFieldUpload" accept="image/*" hidden onchange="handleImageFieldUpload(this)">
+                            </div>
+                        </div>
+
+                        <div id="textControls">
+                            <div class="prop-group">
+                                <label>Field Name</label>
+                                <input type="text" id="propName" class="form-control form-control-sm" oninput="updateSelectedField('name', this.value)">
+                            </div>
+                            <div class="prop-group">
+                                <label>Placeholder</label>
+                                <input type="text" id="propSample" class="form-control form-control-sm" oninput="updateSelectedField('sample_text', this.value)">
+                            </div>
+                            <div class="prop-group">
+                                <label>Typography</label>
+                                <div class="d-flex gap-2 mb-2">
+                                    <select id="propFontFamily" class="form-select form-select-sm" onchange="updateSelectedField('font_family', this.value)">
+                                        <option value="Arial">Arial</option>
+                                        <option value="Times New Roman">Times New Roman</option>
+                                        <option value="Georgia">Georgia</option>
+                                        <option value="Courier New">Courier New</option>
+                                        <option value="Verdana">Verdana</option>
+                                    </select>
+                                    <input type="number" id="propFontSize" class="form-control form-control-sm w-50" oninput="updateSelectedField('font_size', parseFloat(this.value)||0)">
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-1 flex-grow-1">
+                                        <input type="color" id="propColor" class="form-control form-control-color p-0 border-0" style="width: 24px; height: 24px;" oninput="updateSelectedField('color', this.value)">
+                                        <button class="btn btn-sm btn-light p-1" onclick="pickColor('color')"><i class="fas fa-eye-dropper" style="font-size:10px"></i></button>
+                                    </div>
+                                    <div class="btn-group btn-group-sm">
+                                        <button id="btnBold" class="btn btn-outline-secondary" onclick="toggleField('bold')" title="Bold"><b>B</b></button>
+                                        <button id="btnItalic" class="btn btn-outline-secondary" onclick="toggleField('italic')" title="Italic"><i>I</i></button>
+                                        <button id="btnUnderline" class="btn btn-outline-secondary" onclick="toggleField('underline')" title="Underline"><u>U</u></button>
+                                    </div>
+                                </div>
+                                <div class="d-flex mt-2">
+                                    <div class="btn-group btn-group-sm flex-grow-1">
+                                        <button class="btn btn-outline-secondary align-btn" data-value="left" onclick="updateSelectedField('text_align', 'left')"><i class="fas fa-align-left"></i></button>
+                                        <button class="btn btn-outline-secondary align-btn" data-value="center" onclick="updateSelectedField('text_align', 'center')"><i class="fas fa-align-center"></i></button>
+                                        <button class="btn btn-outline-secondary align-btn" data-value="right" onclick="updateSelectedField('text_align', 'right')"><i class="fas fa-align-right"></i></button>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="btn-group btn-group-sm w-100">
+                                        <button class="btn btn-outline-secondary v-align-btn" data-value="flex-start" onclick="updateSelectedField('vertical_align', 'flex-start')" title="Align Top"><i class="fas fa-align-left fa-rotate-90"></i></button>
+                                        <button class="btn btn-outline-secondary v-align-btn" data-value="center" onclick="updateSelectedField('vertical_align', 'center')" title="Align Middle"><i class="fas fa-align-center fa-rotate-90"></i></button>
+                                        <button class="btn btn-outline-secondary v-align-btn" data-value="flex-end" onclick="updateSelectedField('vertical_align', 'flex-end')" title="Align Bottom"><i class="fas fa-align-right fa-rotate-90"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-2">
+                            <div class="col-6"><div class="prop-group"><label>X</label><input type="number" id="propX" class="form-control form-control-sm" oninput="updateSelectedField('x', parseFloat(this.value)||0)"></div></div>
+                            <div class="col-6"><div class="prop-group"><label>Y</label><input type="number" id="propY" class="form-control form-control-sm" oninput="updateSelectedField('y', parseFloat(this.value)||0)"></div></div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-6"><div class="prop-group"><label>W</label><input type="number" id="propWidth" class="form-control form-control-sm" oninput="updateSelectedField('width', parseFloat(this.value)||0)"></div></div>
+                            <div class="col-6"><div class="prop-group"><label>H</label><input type="number" id="propHeight" class="form-control form-control-sm" oninput="updateSelectedField('height', parseFloat(this.value)||0)"></div></div>
+                        </div>
+
+                        <div class="prop-group">
+                            <label>Background</label>
+                            <div class="d-flex align-items-center gap-2">
+                                <input type="checkbox" id="propUseBg" class="form-check-input" onchange="updateSelectedField('use_bg', this.checked)">
+                                <input type="color" id="propBgColor" class="form-control form-control-color p-0 border-0" style="width: 24px; height: 24px;" oninput="updateSelectedField('bg_color', this.value)">
+                                <button class="btn btn-sm btn-light p-1" onclick="pickColor('bg_color')"><i class="fas fa-eye-dropper" style="font-size:10px"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="fillerOnlyControls" style="display:none">
+                        <p class="text-secondary small">Editing disabled in Fill mode.</p>
+                    </div>
+
+                    <hr class="my-3 opacity-10">
+                    <button class="btn btn-link text-danger w-100 btn-sm text-decoration-none designer-only" onclick="deleteSelectedField()">
+                        <i class="fas fa-trash-alt me-1"></i>Delete Layer
+                    </button>
+                </div>
+
+                <div class="mt-auto pt-3">
+                    <button class="btn btn-primary w-100 mb-2 designer-only" onclick="saveTemplateToServer()">
+                        <i class="fas fa-save me-2"></i>Save Template
+                    </button>
+                    <button class="btn btn-success w-100 mb-2" onclick="renderFinalPDF()">
+                        <i class="fas fa-file-signature me-2"></i>Generate Final PDF
+                    </button>
+                    <button class="btn btn-outline-secondary w-100 btn-sm mb-2" onclick="showDashboard()">
+                        <i class="fas fa-times me-1"></i>Cancel
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <div class="canvas-header">
+                <span id="canvasTitle">LOADING...</span>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center bg-white border rounded-pill px-2 py-1">
+                        <button class="btn btn-link btn-sm text-secondary p-1" onclick="zoomOut()"><i class="fas fa-minus-circle"></i></button>
+                        <span class="zoom-label" id="zoomLabel" style="width:40px; text-align:center">100%</span>
+                        <button class="btn btn-link btn-sm text-secondary p-1" onclick="zoomIn()"><i class="fas fa-plus-circle"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-scroll" id="canvasScroll">
+                <div class="canvas-container" id="canvasContainer">
+                    <div class="canvas-stage" id="canvasStage">
+                        <img id="bgImage" class="canvas-bg" style="display:none">
+                        <div id="fieldsOverlay"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Modal for naming template -->
+<div class="modal fade" id="saveModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-body p-4">
+                <h5 class="outfit fw-bold mb-3">Save Template</h5>
+                <label class="small text-secondary mb-2">Give your template a name</label>
+                <input type="text" id="templateNameInput" class="form-control mb-4" placeholder="e.g. Employee Certificate">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light flex-grow-1" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary flex-grow-1" onclick="confirmSaveTemplate()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/state.js"></script>
+<script src="/static/js/canvas.js"></script>
+<script src="/static/js/sidebar.js"></script>
+<script src="/static/js/app.js"></script>
+
+<script>
+    // Navigation logic
+    function showDashboard() {
+        document.getElementById('dashboardView').style.display = 'block';
+        document.getElementById('designerView').style.display = 'none';
+        refreshTemplates();
+    }
+
+    function showDesigner() {
+        console.log("Switching to Designer View");
+        document.getElementById('dashboardView').style.display = 'none';
+        document.getElementById('designerView').style.display = 'block';
+        
+        // Reset state for new template
+        state.fields = [];
+        state.pdfFile = null;
+        state.selectedId = null;
+        state.mode = 'design';
+        state.pageWidth = 800;
+        state.pageHeight = 1100;
+        
+        document.getElementById('projectSection').style.display = 'block';
+        document.getElementById('designerOnlyControls').style.display = 'block';
+        document.getElementById('modeSelector').style.display = 'flex';
+        document.querySelectorAll('.designer-only').forEach(el => el.style.display = 'block');
+        document.getElementById('designPropertyControls').style.display = 'block';
+        document.getElementById('fillerOnlyControls').style.display = 'none';
+        
+        // Force immediate render
+        if (typeof renderAll === 'function') {
+            renderAll();
+        } else {
+            console.error("renderAll function not found!");
+        }
+    }
+
+    // EMERGENCY WATCHDOG
+    setInterval(() => {
+        const designerVisible = document.getElementById('designerView').style.display === 'block';
+        const overlayEmpty = document.getElementById('fieldsOverlay') && document.getElementById('fieldsOverlay').innerHTML === '';
+        if (designerVisible && state.fields.length > 0 && overlayEmpty) {
+            console.warn("Watchdog detected missing fields! Forcing render...");
+            if (typeof renderAll === 'function') renderAll();
+        }
+    }, 2000);
+
+    async function openToFill(templateName) {
+        const res = await fetch(`/get-template/${templateName}`);
+        const data = await res.json();
+
+        if (data.error) {
+            alert('Template not found. It may have been deleted.');
+            showDashboard();
+            return;
+        }
+
+        if (!data.pdf_file) {
+            alert('This template has no PDF attached. Use the edit button to upload one.');
+            showDashboard();
+            return;
+        }
+
+        document.getElementById('dashboardView').style.display = 'none';
+        document.getElementById('designerView').style.display = 'block';
+
+        state.fields = data.fields || [];
+        state.pdfFile = data.pdf_file;
+        state.image_url = data.image_url || null;
+        state.dpi = data.dpi;
+        state.pageWidth = data.page_width;
+        state.pageHeight = data.page_height;
+        state.mode = 'fill';
+
+        document.getElementById('designerOnlyControls').style.display = 'none';
+        document.getElementById('modeSelector').style.display = 'none';
+        document.querySelectorAll('.designer-only').forEach(el => el.style.display = 'none');
+        document.getElementById('designPropertyControls').style.display = 'none';
+        document.getElementById('fillerOnlyControls').style.display = 'block';
+
+        const bgSrc = data.image_url || `/page-preview/${data.pdf_file}`;
+        setBackground(bgSrc, state.pageWidth, state.pageHeight);
+
+        renderAll();
+    }
+
+    async function refreshTemplates() {
+        const res = await fetch('/list-templates');
+        const data = await res.json();
+        const tbody = document.getElementById('templateTableBody');
+        const noTemplates = document.getElementById('noTemplates');
+
+        if (data.templates.length === 0) {
+            tbody.innerHTML = '';
+            noTemplates.style.display = 'block';
+            return;
+        }
+
+        noTemplates.style.display = 'none';
+        tbody.innerHTML = data.templates.map(name => `
+            <tr>
+                <td class="px-4 fw-medium text-dark">${name.replace(/_/g, ' ')}</td>
+                <td class="text-secondary small">Recently</td>
+                <td class="text-end px-4">
+                    <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openToFill('${name}')">
+                        <i class="fas fa-edit me-1"></i>Open to Fill
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2 ms-2" onclick="openToDesign('${name}')" title="Edit Design">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function openToDesign(templateName) {
+        await openToFill(templateName);
+        // Unlock for design
+        state.mode = 'design';
+        document.getElementById('designerOnlyControls').style.display = 'block';
+        document.getElementById('modeSelector').style.display = 'flex';
+        document.querySelectorAll('.designer-only').forEach(el => el.style.display = 'block');
+        document.getElementById('designPropertyControls').style.display = 'block';
+        document.getElementById('fillerOnlyControls').style.display = 'none';
+        document.getElementById('projectSection').style.display = 'block';
+        renderAll();
+    }
+
+    const saveModal = new bootstrap.Modal(document.getElementById('saveModal'));
+
+    function saveTemplateToServer() {
+        saveModal.show();
+    }
+
+    async function confirmSaveTemplate() {
+        const name = document.getElementById('templateNameInput').value;
+        if (!name) { alert('Please enter a name'); return; }
+        if (!state.pdfFile) { alert('Upload a PDF first before saving a template.'); return; }
+
+        const project = {
+            template_name: name,
+            pdf_file: state.pdfFile,
+            image_url: state.image_url,   // Save preview image path
+            page_width: state.pageWidth,
+            page_height: state.pageHeight,
+            dpi: state.dpi || 150,
+            fields: state.fields
+        };
+
+        const res = await fetch('/save-template', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(project)
+        });
+        const data = await res.json();
+        if (data.message) {
+            saveModal.hide();
+            showDashboard();
+        }
+    }
+
+    // Initialize Dashboard
+    document.addEventListener('DOMContentLoaded', refreshTemplates);
+</script>
+
+</body>
+</html>

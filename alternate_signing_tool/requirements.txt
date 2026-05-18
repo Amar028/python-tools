@@ -1,0 +1,2 @@
+pyHanko[pkcs11,image-support,opentype,qr]>=0.27.0
+flask>=3.0.0

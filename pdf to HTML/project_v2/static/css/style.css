@@ -1,0 +1,135 @@
+:root {
+    --primary: #4f6ef7;
+    --primary-light: #eef2ff;
+    --secondary: #64748b;
+    --accent: #ff6b6b;
+    --bg-app: #f8fafc;
+    --bg-sidebar: rgba(255, 255, 255, 0.9);
+    --border: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+    --font-main: 'Inter', system-ui, sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.outfit { font-family: var(--font-heading); }
+
+/* App Layout for Designer */
+.app-layout {
+    display: flex;
+    height: calc(100vh - 56px); /* minus navbar */
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 320px;
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.sidebar-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.sidebar-section { padding: 20px; overflow-y: auto; flex: 1; }
+
+/* Dashboard Styling */
+.table { --bs-table-bg: transparent; }
+.table thead th { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--secondary); }
+.rounded-4 { border-radius: 1.25rem !important; }
+
+/* Field Overlays */
+.field-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+    cursor: move;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(79, 110, 247, 0.15);
+    pointer-events: auto;
+    will-change: transform;
+    user-select: none;
+    z-index: 9999 !important;
+    outline: 1px solid rgba(255, 0, 0, 0.3); /* Debug Outline */
+}
+
+.field-img-content {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.field-overlay.fill-mode { border-style: dotted; background: #fff; cursor: pointer; }
+.field-overlay.selected { border-color: var(--accent); z-index: 100; }
+
+#fieldsOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none; /* Allows clicking through to stage, but children (fields) will override this */
+}
+
+.field-overlay {
+    pointer-events: auto; /* Ensure fields themselves ARE clickable */
+}
+
+.resize-handle {
+    position: absolute;
+    bottom: -5px; right: -5px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: nwse-resize;
+    display: none;
+}
+.field-overlay.selected .resize-handle { display: block; }
+
+/* Typography/Props */
+.prop-group { margin-bottom: 12px; }
+.prop-group label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--secondary); margin-bottom: 4px; }
+
+/* Canvas Area */
+.main-area { flex: 1; background: #eaeff5; display: flex; flex-direction: column; }
+.canvas-header { padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.canvas-scroll { flex: 1; overflow: auto; padding: 60px; display: flex; justify-content: center; align-items: flex-start; }
+.canvas-stage { position: relative; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transform-origin: top left; }
+
+/* Upload box */
+.upload-btn {
+    display: block; padding: 15px; border: 2px dashed var(--primary); background: var(--primary-light);
+    color: var(--primary); font-size: 13px; font-weight: 600; text-align: center; border-radius: 10px; cursor: pointer;
+}
+
+/* Field list in sidebar */
+.field-list { display: flex; flex-direction: column; gap: 6px; }
+.field-item {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff;
+    border-radius: 8px; border: 1px solid var(--border); font-size: 13px; cursor: pointer;
+}
+.field-item.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.field-item:hover:not(.active) { background: #f8fafc; }

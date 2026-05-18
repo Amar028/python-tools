@@ -1,0 +1,68 @@
+<div class="col-2 border-end bg-white p-3 overflow-auto">
+
+    <h5 class="mb-4">Certificate Builder</h5>
+
+    <div class="mb-3">
+        <input type="file" id="pdfUpload" class="form-control" accept="application/pdf">
+    </div>
+
+    <button class="btn btn-primary w-100 mb-3" onclick="uploadPDF()">
+        <i class="fas fa-upload"></i> Upload PDF
+    </button>
+
+    <button class="btn btn-success w-100 mb-4" onclick="exportPDF()">
+        <i class="fas fa-download"></i> Export PDF
+    </button>
+
+    <hr>
+
+    <h6>Dynamic Fields</h6>
+    <div class="list-group mb-3">
+        {% raw %}
+        <button class="list-group-item list-group-item-action" onclick="insertPlaceholder('{{ trainee_name }}')">
+            <i class="fas fa-user me-2"></i>Trainee Name
+        </button>
+        <button class="list-group-item list-group-item-action" onclick="insertPlaceholder('{{ course_name }}')">
+            <i class="fas fa-book me-2"></i>Course Name
+        </button>
+        <button class="list-group-item list-group-item-action" onclick="insertPlaceholder('{{ issue_date }}')">
+            <i class="fas fa-calendar me-2"></i>Issue Date
+        </button>
+        {% endraw %}
+    </div>
+
+    <hr>
+
+    <div class="toolbox-section">
+        <h6 class="toolbox-title"><i class="fas fa-pen me-2"></i>Rich Text Panel</h6>
+        <div id="richEditor"></div>
+    </div>
+
+    <div class="toolbox-section">
+        <h6 class="toolbox-title"><i class="fas fa-image me-2"></i>Certificate Backgrounds</h6>
+        <div class="row g-2">
+            <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop"
+                     class="background-thumb" onclick="setBackground(this.src)">
+            </div>
+            <div class="col-6">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+                     class="background-thumb" onclick="setBackground(this.src)">
+            </div>
+        </div>
+    </div>
+
+    <div class="toolbox-section">
+        <h6 class="toolbox-title"><i class="fas fa-palette me-2"></i>Quick Styles</h6>
+        <button class="btn btn-sm btn-outline-dark mb-2 w-100" onclick="setPreviewBackground('#ffffff')">
+            White Background
+        </button>
+        <button class="btn btn-sm btn-outline-primary mb-2 w-100" onclick="setPreviewBackground('#e8f0ff')">
+            Blue Background
+        </button>
+        <button class="btn btn-sm btn-outline-warning mb-2 w-100" onclick="setPreviewBackground('#fff8e1')">
+            Golden Background
+        </button>
+    </div>
+
+</div>
